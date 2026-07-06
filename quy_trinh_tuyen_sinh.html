@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCY TECH — Quy Trình Tuyển Sinh Lớp Online Tự Chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #161617;
+            --card-bg-hover: #1d1d1f;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color-hover: rgba(255, 255, 255, 0.2);
+            
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-link: #2997ff;
+            --text-white: #ffffff;
+            
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Apple Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .logo-text a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .logo-text span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Back Button */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.88rem;
+            color: var(--text-link);
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--text-white);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Vertical Funnel Flow */
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .funnel-step {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            transition: border-color 0.25s;
+        }
+
+        .funnel-step:hover {
+            border-color: var(--border-color-hover);
+        }
+
+        .funnel-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            font-family: var(--font-stack);
+            width: 50px;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+
+        .funnel-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .funnel-content p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .funnel-tip {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-link);
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            margin-top: 100px;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        footer span {
+            color: var(--text-white);
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .funnel-step {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .funnel-num {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo-area">
+        <div class="logo-text"><a href="index.html">MERCY TECH <span>/ E-Learning Portal</span></a></div>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <a href="index.html" class="btn-back"> ➔ Quay lại trang chủ</a>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <span class="hero-badge">Phần 01 — Tuyển sinh</span>
+        <h1>Quy trình 5 bước tuyển sinh lớp online tự chủ</h1>
+        <p class="hero-desc">Lộ trình phễu thu hút phụ huynh Cấp 2, thu thập dữ liệu và chuyển đổi thành học viên đóng phí ổn định cho Dì.</p>
+    </header>
+
+    <!-- Funnel Flow -->
+    <div class="funnel">
+        
+        <!-- Step 1 -->
+        <div class="funnel-step">
+            <div class="funnel-num">01</div>
+            <div class="funnel-content">
+                <h3>Thiết lập tài liệu chất lượng cao</h3>
+                <p>Tạo các tài nguyên miễn phí nhưng có giá trị cực lớn để tặng phụ huynh. Ví dụ: Bộ 50 đề thi thử Tiếng Anh vào 10 mới nhất có giải thích chi tiết hoặc Sổ tay tổng hợp 100 cấu trúc ngữ pháp Tiếng Anh Cấp 2 bắt buộc phải nhớ.</p>
+                <span class="funnel-tip">Mẹo của Hùng: Thiết kế ảnh bìa bộ tài liệu thật đẹp bằng Canva để thu hút phụ huynh ở cái nhìn đầu tiên.</span>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="funnel-step">
+            <div class="funnel-num">02</div>
+            <div class="funnel-content">
+                <h3>Tham gia cộng đồng & Xây nhóm Zalo phễu</h3>
+                <p>Tìm các hội nhóm Phụ huynh Cấp 2 trên Facebook (ví dụ các nhóm ôn thi vào lớp 10, đồng hành cùng con). Đăng bài chia sẻ tặng tài liệu miễn phí đã làm ở Bước 1. Đặt link dẫn phụ huynh tham gia vào một nhóm Zalo hỗ trợ học tập miễn phí của Dì để nhận tài liệu.</p>
+                <span class="funnel-tip">Mẹo của Hùng: Cách này giúp Dì gom được từ 100 - 300 phụ huynh mục tiêu vào nhóm Zalo riêng để Dì chăm sóc dễ dàng.</span>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="funnel-step">
+            <div class="funnel-num">03</div>
+            <div class="funnel-content">
+                <h3>Tổ chức 2 buổi học thử miễn phí</h3>
+                <p>Thông báo trong nhóm Zalo tặng một khóa học thử online 2 buổi miễn phí qua Zoom/ClassIn. Nội dung đánh trúng tâm lý như: Chiến thuật lấy gốc ngữ pháp tiếng Anh Cấp 2 hoặc Bí quyết tránh bẫy ngữ pháp thi vào 10.</p>
+                <span class="funnel-tip">Mẹo của Hùng: Buổi này Dì thể hiện kỹ năng sư phạm xuất sắc và sự tương tác vui vẻ để học sinh thích và phụ huynh tin tưởng.</span>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="funnel-step">
+            <div class="funnel-num">04</div>
+            <div class="funnel-content">
+                <h3>Đánh giá năng lực học sinh & Gửi báo cáo chi tiết</h3>
+                <p>Cho học sinh làm một bài test ngắn đánh giá năng lực Tiếng Anh đầu vào (sử dụng cổng thi thử tự chấm điểm của Azota hoặc Luyenthicaptoc.vn). Dì gửi nhận xét chi tiết điểm mạnh/lỗ hổng kiến thức của từng cháu cho phụ huynh.</p>
+                <span class="funnel-tip">Mẹo của Hùng: Nhận xét rõ ràng "Con đang bị hổng Thì Hiện Tại Hoàn Thành và Mệnh Đề Quan Hệ, cần học lớp bồi dưỡng ngay" sẽ thuyết phục phụ huynh xuống tiền cực kỳ cao.</span>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="funnel-step">
+            <div class="funnel-num">05</div>
+            <div class="funnel-content">
+                <h3>Giới thiệu khóa học chính thức & Chốt đăng ký</h3>
+                <p>Giới thiệu lớp học online chính thức của Dì (học phí thu theo tháng, ví dụ 500k/tháng, sĩ số giới hạn 15 học sinh). Đưa ra chính sách khuyến khích: Giảm 10% học phí tháng đầu khi đăng ký theo nhóm 2-3 bạn cùng lớp offline.</p>
+                <span class="funnel-tip">Mẹo của Hùng: Nhấn mạnh vào sĩ số giới hạn và cam kết theo sát tiến trình học để phụ huynh đăng ký ngay lập tức.</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Biên soạn bởi <span>Antigravity AI Agent</span> • Dự án <span>MERCY TECH E-Learning</span></p>
+    <p style="opacity: 0.4; font-size: 0.7rem; margin-top: 5px;">MERCY TECH © 2026</p>
+</footer>
+
+</body>
+</html>

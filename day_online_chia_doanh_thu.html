@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCY TECH — Dạy Online Chia Doanh Thu Theo Học Viên</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #161617;
+            --card-bg-hover: #1d1d1f;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color-hover: rgba(255, 255, 255, 0.2);
+            
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-link: #2997ff;
+            --text-white: #ffffff;
+            
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Apple Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .logo-text a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .logo-text span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Back Button */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.88rem;
+            color: var(--text-link);
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-bottom: 50px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--text-white);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Bento Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        /* Apple Bento Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+
+        .card:hover {
+            border-color: var(--border-color-hover);
+            background-color: var(--card-bg-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-number {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .card-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-body h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .card-subtitle {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        /* User Count Spec Box */
+        .user-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .user-stat-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        /* Expandable Policy Accordion */
+        details {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        summary {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-link);
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            padding-bottom: 12px;
+        }
+
+        .policy-content {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 10px 0;
+        }
+
+        .policy-group {
+            margin-bottom: 16px;
+        }
+
+        .policy-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .policy-text {
+            line-height: 1.6;
+        }
+
+        /* Card Bottom Row */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .price-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #30d158;
+        }
+
+        .btn-apple {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-link);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-apple:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            margin-top: 100px;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        footer span {
+            color: var(--text-white);
+            font-weight: 500;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo-area">
+        <div class="logo-text"><a href="index.html">MERCY TECH <span>/ E-Learning Portal</span></a></div>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <a href="index.html" class="btn-back"> ➔ Quay lại trang chủ</a>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <span class="hero-badge">Phần 05 — Chia Sẻ Doanh Thu</span>
+        <h1>Nền tảng dạy chia sẻ doanh thu</h1>
+        <p class="hero-desc">Mô hình thù lao nhân rộng: Càng đông học sinh càng nhiều tiền. Dì có thể xây dựng lớp nhóm hoặc phân phối video tự học thụ động lâu dài.</p>
+    </header>
+
+    <!-- Bento Grid -->
+    <div class="grid">
+
+        <!-- COLE.VN -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <span class="card-number">01 / COLE.VN</span>
+                    <span class="card-badge">Mở lớp nhóm</span>
+                </div>
+                <div class="card-body">
+                    <h3>Cole.vn</h3>
+                    <div class="card-subtitle">Mở lớp học tiếng Anh tương tác nhóm lớn</div>
+                    <p class="card-desc">Hỗ trợ giáo viên xây dựng chương trình giảng dạy, tự đăng tải các khóa học tiếng Anh trực tuyến và thu phí học sinh.</p>
+                    
+                    <div class="user-stat">
+                        <span class="user-stat-label">Học viên hoạt động</span>
+                        <span class="user-stat-val">100.000+</span>
+                    </div>
+
+                    <details>
+                        <summary>Chính sách & Quy trình</summary>
+                        <div class="policy-content">
+                            <div class="policy-group">
+                                <div class="policy-label">Mức lương & Cơ chế chia sẻ</div>
+                                <div class="policy-text">Dì tự đặt học phí (ví dụ 300.000đ/tháng/cháu). Cole hỗ trợ phòng học và cổng thanh toán, tỷ lệ chia sẻ doanh thu khoảng 70% cho Dì, 30% cho sàn. Càng nhiều học sinh, Dì càng nhiều tiền.</div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="price-text">Đăng ký dạy free</span>
+                <a href="https://cole.vn/" target="_blank" class="btn-apple">Trang đăng ký ➔</a>
+            </div>
+        </div>
+
+        <!-- OUTSCHOOL -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <span class="card-number">02 / OUTSCHOOL</span>
+                    <span class="card-badge">Dạy nhóm toàn cầu</span>
+                </div>
+                <div class="card-body">
+                    <h3>Outschool</h3>
+                    <div class="card-subtitle">Lớp học nhóm tiếng Anh cho học sinh quốc tế</div>
+                    <p class="card-desc">Nền tảng K-12 lớn nhất thế giới kết nối giáo viên với học sinh toàn cầu theo lớp học tương tác nhóm nhỏ trực tuyến.</p>
+                    
+                    <div class="user-stat">
+                        <span class="user-stat-label">Học sinh toàn cầu</span>
+                        <span class="user-stat-val">1.000.000+</span>
+                    </div>
+
+                    <details>
+                        <summary>Chính sách & Quy trình</summary>
+                        <div class="policy-content">
+                            <div class="policy-group">
+                                <div class="policy-label">Mức lương & Cơ chế chia sẻ</div>
+                                <div class="policy-text">Thu tiền theo đầu học sinh trên mỗi buổi học (ví dụ $8/buổi/học sinh). Lớp 10 học sinh tương đương thù lao $80/giờ. Outschool giữ 30% phí nền tảng, Dì nhận 70%. Càng đông học sinh càng nhiều tiền.</div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="price-text">Đăng ký dạy free</span>
+                <a href="https://outschool.com/" target="_blank" class="btn-apple">Trang đăng ký ➔</a>
+            </div>
+        </div>
+
+        <!-- UNICA -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <span class="card-number">03 / UNICA.VN</span>
+                    <span class="card-badge">Bán video khóa học</span>
+                </div>
+                <div class="card-body">
+                    <h3>Unica</h3>
+                    <div class="card-subtitle">Hệ thống phân phối khóa học quay sẵn</div>
+                    <p class="card-desc">Cổng kết nối bài giảng trực tuyến lớn nhất Việt Nam. Dì tự quay khóa học video một lần và bán thụ động lâu dài.</p>
+                    
+                    <div class="user-stat">
+                        <span class="user-stat-label">Học viên đăng ký</span>
+                        <span class="user-stat-val">450.000+</span>
+                    </div>
+
+                    <details>
+                        <summary>Chính sách & Quy trình</summary>
+                        <div class="policy-content">
+                            <div class="policy-group">
+                                <div class="policy-label">Mức lương & Cơ chế chia sẻ</div>
+                                <div class="policy-text">Doanh thu thụ động. Học sinh nhấn mua khóa học video (ví dụ: 399.000đ), Dì nhận từ 40% - 70% giá trị khóa học tùy thuộc vào nguồn học viên. Vô hạn học sinh mua = vô hạn tiền thụ động.</div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="price-text">Đăng ký dạy free</span>
+                <a href="https://unica.vn/" target="_blank" class="btn-apple">Trang đăng ký ➔</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Biên soạn bởi <span>Antigravity AI Agent</span> • Dự án <span>MERCY TECH E-Learning</span></p>
+    <p style="opacity: 0.4; font-size: 0.7rem; margin-top: 5px;">MERCY TECH © 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCY TECH — E-Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #161617;
+            --card-bg-hover: #1d1d1f;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-color-hover: rgba(255, 255, 255, 0.2);
+            
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-link: #2997ff;
+            --text-white: #ffffff;
+            
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Apple Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--text-white);
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.35rem;
+            max-width: 720px;
+            margin: 0 auto;
+            font-weight: 400;
+            letter-spacing: -0.015em;
+            line-height: 1.5;
+        }
+
+        /* Bento Grid Links */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .grid-full {
+            grid-column: span 2;
+        }
+
+        /* Apple Bento Card Link */
+        .card-link {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.25s, background-color 0.25s;
+            min-height: 240px;
+        }
+
+        .card-link:hover {
+            border-color: var(--border-color-hover);
+            background-color: var(--card-bg-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-number {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .card-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-body h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-top: 20px;
+            margin-top: auto;
+        }
+
+        .btn-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-link);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 60px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            margin-top: 100px;
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        footer span {
+            color: var(--text-white);
+            font-weight: 500;
+        }
+
+        @media (max-width: 800px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo-area">
+        <div class="logo-text">MERCY TECH <span>/ Trung Tâm Tài Nguyên</span></div>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <!-- Hero Section -->
+    <header class="hero">
+        <span class="hero-badge">Dành cho Giáo viên Tiếng Anh</span>
+        <h1>Hạ tầng Sư phạm<br>& Dạy học Online</h1>
+        <p class="hero-desc">Cổng thông tin chuyên biệt hỗ trợ Dì chuyển đổi lớp học offline, quản lý lớp tự chủ hoặc ứng tuyển dạy trực tuyến trên các hệ thống lớn.</p>
+    </header>
+
+    <!-- Bento Grid Navigation Menu -->
+    <div class="grid">
+
+        <!-- 1. QUY TRÌNH TUYỂN SINH -->
+        <a href="quy_trinh_tuyen_sinh.html" class="card-link grid-full">
+            <div class="card-header">
+                <span class="card-number">PHẦN 01</span>
+                <span class="card-badge" style="color: var(--text-link); border-color: rgba(41,151,255,0.3);">Quy trình marketing</span>
+            </div>
+            <div class="card-body">
+                <h3>Quy trình 5 bước tuyển sinh tự chủ</h3>
+                <p class="card-desc">Lộ trình phễu thu hút phụ huynh Cấp 2, thu thập thông tin và chuyển đổi thành học sinh đăng ký các lớp tiếng Anh online có thu phí của Dì.</p>
+            </div>
+            <div class="card-footer">
+                <span class="btn-text">Xem chi tiết quy trình ➔</span>
+            </div>
+        </a>
+
+        <!-- 2. SỐ HÓA LỚP OFFLINE -->
+        <a href="lop_offline_tai_nha.html" class="card-link">
+            <div class="card-header">
+                <span class="card-number">PHẦN 02</span>
+                <span class="card-badge">Số hóa lớp offline</span>
+            </div>
+            <div class="card-body">
+                <h3>Công cụ dạy offline tại nhà</h3>
+                <p class="card-desc">Bộ giải pháp in ấn đề cương bài tập, thiết kế slide tivi tương tác và hệ thống giao/chấm bài tập về nhà qua ảnh chụp điện thoại.</p>
+            </div>
+            <div class="card-footer">
+                <span class="btn-text">Xem các công cụ ➔</span>
+            </div>
+        </a>
+
+        <!-- 3. TỰ MỞ LỚP ONLINE -->
+        <a href="tu_mo_lop_online.html" class="card-link">
+            <div class="card-header">
+                <span class="card-number">PHẦN 03</span>
+                <span class="card-badge">Dạy học tự chủ</span>
+            </div>
+            <div class="card-body">
+                <h3>Hạ tầng tự mở lớp online</h3>
+                <p class="card-desc">Các phần mềm phòng học ảo tương tác cao cấp (bảng vẽ chung, chia nhóm) và hệ thống lưu trữ học liệu online khi Dì tự tổ chức lớp học.</p>
+            </div>
+            <div class="card-footer">
+                <span class="btn-text">Xem hạ tầng ➔</span>
+            </div>
+        </a>
+
+        <!-- 4. DẠY ONLINE NHẬN LƯƠNG GIỜ -->
+        <a href="day_online_nhan_luong.html" class="card-link">
+            <div class="card-header">
+                <span class="card-number">PHẦN 04</span>
+                <span class="card-badge">Ứng tuyển giảng dạy</span>
+            </div>
+            <div class="card-body">
+                <h3>Dạy online nhận lương giờ</h3>
+                <p class="card-desc">Danh sách các nền tảng tiếng Anh lớn hỗ trợ giáo viên đăng ký hồ sơ miễn phí, bàn giao sẵn học sinh và trả thù lao theo giờ dạy thực tế.</p>
+            </div>
+            <div class="card-footer">
+                <span class="btn-text">Xem danh sách sàn ➔</span>
+            </div>
+        </a>
+
+        <!-- 5. DẠY ONLINE CHIA DOANH THU -->
+        <a href="day_online_chia_doanh_thu.html" class="card-link">
+            <div class="card-header">
+                <span class="card-number">PHẦN 05</span>
+                <span class="card-badge">Chia sẻ doanh thu</span>
+            </div>
+            <div class="card-body">
+                <h3>Dạy online chia doanh thu</h3>
+                <p class="card-desc">Các sàn khóa học và lớp học nhóm lớn cho phép Dì mở lớp tự quản và hưởng thu nhập nhân rộng theo số lượng học sinh đăng ký.</p>
+            </div>
+            <div class="card-footer">
+                <span class="btn-text">Xem mô hình ➔</span>
+            </div>
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Biên soạn bởi <span>Antigravity AI Agent</span> • Dự án <span>MERCY TECH E-Learning</span></p>
+    <p style="opacity: 0.4; font-size: 0.7rem; margin-top: 5px;">MERCY TECH © 2026</p>
+</footer>
+
+</body>
+</html>
